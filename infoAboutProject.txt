@@ -1,0 +1,4 @@
+Okay so basically this is my idea of an app that somewhat follows the structure of something like Beli or Hevy
+Where visual art hobbyists can track their work, share their work, meet others, find events, and use it as a professional portfolio
+I am beginning this project with just a platform meant for Woodworking, since I am most connected with that
+And this will be a trial usage of Devin as well (shoutout cognition)
