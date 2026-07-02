@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hubby — Design Guide (Woodworking)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* ===== LIGHT — the 9 core colors ===== */
+    --beige:#EFE6D4;    /* 1 · base background */
+    --cream:#FAF6EC;    /* 2 · surface / cards / text-on-dark */
+    --green:#33463C;    /* 3 · dark green — brand, primary, text */
+    --plum:#8E566A;     /* 4 · plum — highlight / key action */
+    --walnut:#5E3F28;   /* 5 · walnut — framing & deep accent */
+    --oak:#C49A6C;      /* 6 · oak — warm accent */
+    --sage:#8FA894;     /* 7 · sage — soft accent / success */
+    --honey:#D9A441;    /* 8 · honey — amber highlight / warning */
+    --terra:#B4472F;    /* 9 · terracotta — warm alert / error */
+
+    /* derived tints & opacities of the 9 (for states, text, borders) */
+    --ink:var(--green);
+    --muted:#6E7C72;        /* green, reduced emphasis */
+    --border:#D8CBB2;       /* walnut/oak wash over beige */
+    --plum-tint:#EEDCE1;
+    --plum-deep:#6E4051;
+    --oak-tint:#E7D6B9;
+
+    --radius-sm:10px;
+    --radius:16px;
+    --radius-lg:22px;
+
+    --page:var(--beige);
+
+    /* aliases so the component styles below keep working from the 9 core */
+    --beige-50:var(--beige);
+    --beige-100:var(--cream);
+    --beige-200:var(--oak-tint);
+    --beige-300:var(--border);
+    --green-900:var(--green);
+    --green-800:var(--green);
+    --green-700:var(--green);
+    --green-600:var(--green);
+    --green-500:var(--muted);
+    --green-300:var(--sage);
+    --plum-100:var(--plum-tint);
+    --plum-300:#CE9DAC;
+    --plum-500:var(--plum);
+    --plum-600:var(--plum);
+    --plum-700:var(--plum-deep);
+    --success:var(--sage);
+    --warning:var(--honey);
+    --error:var(--terra);
+    --info:var(--sage);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--page);
+    color:var(--ink);
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px 96px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    margin:0 0 56px;
+    padding:64px 44px 56px;
+    border-radius:0 0 var(--radius-lg) var(--radius-lg);
+    background:
+      linear-gradient(180deg, rgba(28,42,34,0) 0%, rgba(28,42,34,.06) 100%),
+      repeating-linear-gradient(90deg,#334739 0px,#334739 118px,#2e4133 118px,#2e4133 120px),
+      var(--green-700);
+    color:var(--beige-50);
+    overflow:hidden;
+    box-shadow:0 20px 50px -30px rgba(28,42,34,.9);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 0 10px rgba(196,154,108,.35), inset 0 0 0 12px rgba(94,63,40,.5);
+    border-radius:0 0 var(--radius-lg) var(--radius-lg);
+  }
+  .hero .eyebrow{font-family:'Space Mono',monospace;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--honey);margin:0 0 18px}
+  .logo{display:flex;align-items:center;gap:20px;margin-bottom:14px}
+  .logo .mark{
+    width:74px;height:74px;border-radius:16px;flex:none;
+    display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;
+    overflow:hidden;
+    box-shadow:0 0 0 4px var(--walnut), 0 0 0 7px var(--honey);
+  }
+  .logo .mark span{display:block}
+  .patch1{background:var(--plum-500)} .patch2{background:var(--honey)}
+  .patch3{background:var(--green-300)} .patch4{background:var(--oak)}
+  .patch5{background:var(--beige-100)} .patch6{background:var(--plum-300)}
+  .patch7{background:var(--green-500)} .patch8{background:var(--walnut)}
+  .patch9{background:var(--plum-600)}
+  .logo h1{font-family:'Space Grotesk';font-weight:700;font-size:52px;margin:0;letter-spacing:-.01em}
+  .markicon{width:84px;height:84px;flex:none}
+  .markicon svg{width:100%;height:100%;display:block}
+  .iconrow{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+  .iconbig{width:300px;height:300px;flex:none}
+  .iconbig svg,.iconsm svg{width:100%;height:100%;display:block}
+  .iconnotes{flex:1;min-width:280px}
+  .sizes{display:flex;gap:20px;align-items:flex-end}
+  .iconsm{flex:none}
+  .hero p.lede{max-width:640px;font-size:17px;color:#EBE2D2;margin:8px 0 0}
+
+  /* ---------- Sections ---------- */
+  section{margin:0 0 60px}
+  .kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--plum-600);margin:0 0 8px}
+  h2.sec{font-family:'Space Grotesk';font-size:30px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--green-500);max-width:720px;margin:0 0 26px;font-size:15.5px}
+
+  .grid{display:grid;gap:18px}
+  .cards-2{grid-template-columns:repeat(2,1fr)}
+  .cards-3{grid-template-columns:repeat(3,1fr)}
+  .cards-4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:840px){.cards-3,.cards-4{grid-template-columns:repeat(2,1fr)}}
+
+  .card{background:var(--beige-100);border:1px solid var(--beige-300);border-radius:var(--radius);padding:20px}
+
+  /* ---------- Swatches ---------- */
+  .swatch{border-radius:var(--radius);overflow:hidden;border:1px solid rgba(28,42,34,.12);background:var(--beige-100)}
+  .swatch .chip{height:96px}
+  .swatch .meta{padding:12px 14px}
+  .swatch .name{font-weight:600;font-size:14px;margin:0}
+  .swatch .hex{font-family:'Space Mono',monospace;font-size:12.5px;color:var(--green-500);margin:2px 0 0}
+  .swatch .role{font-size:12px;color:var(--green-500);margin:6px 0 0}
+
+  /* ---------- Type ---------- */
+  .type-card{background:var(--beige-100);border:1px solid var(--beige-300);border-radius:var(--radius);padding:26px}
+  .display{font-family:'Space Grotesk';font-weight:700;font-size:40px;letter-spacing:-.02em;line-height:1.1;margin:0}
+  .spec{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px dashed var(--beige-300);gap:16px}
+  .spec:last-child{border-bottom:0}
+  .spec .label{font-family:'Space Mono',monospace;font-size:12px;color:var(--green-500);white-space:nowrap}
+  .s-display{font-family:'Space Grotesk';font-weight:700;font-size:32px;letter-spacing:-.02em}
+  .s-h1{font-family:'Space Grotesk';font-weight:700;font-size:26px}
+  .s-h2{font-family:'Space Grotesk';font-weight:600;font-size:21px}
+  .s-h3{font-family:'Space Grotesk';font-weight:600;font-size:18px}
+  .s-body{font-family:'Space Grotesk';font-size:16px}
+  .s-cap{font-family:'Space Grotesk';font-size:13px;color:var(--green-500)}
+  .s-over{font-family:'Space Mono';font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--plum-600)}
+
+  /* ---------- Components ---------- */
+  .btn{font-family:'Space Grotesk';font-weight:600;font-size:15px;border:0;border-radius:12px;padding:13px 20px;cursor:pointer}
+  .btn-primary{background:var(--green-700);color:var(--beige-50)}
+  .btn-accent{background:var(--plum-600);color:#fff}
+  .btn-outline{background:transparent;color:var(--green-700);border:1.5px solid var(--green-700)}
+  .btn-ghost{background:var(--beige-200);color:var(--green-800)}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .chip-tag{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;background:var(--plum-100);color:var(--plum-700)}
+  .chip-tag.green{background:var(--beige-200);color:var(--green-700)}
+  .input{width:100%;border:1.5px solid var(--beige-300);background:var(--beige-50);border-radius:12px;padding:13px 14px;font-family:'Space Grotesk';font-size:15px;color:var(--ink)}
+  .input::placeholder{color:var(--green-500)}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--oak);box-shadow:0 0 0 2px var(--honey)}
+
+  /* project card */
+  .proj{background:var(--beige-100);border:1px solid var(--beige-300);border-radius:var(--radius);overflow:hidden}
+  .proj .thumb{height:150px;background:
+      repeating-linear-gradient(115deg,#c49a6c 0,#c49a6c 26px,#b98c58 26px,#b98c58 52px);
+      position:relative}
+  .proj .thumb::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 6px rgba(94,63,40,.5)}
+  .proj .body{padding:14px 16px 16px}
+  .proj h4{font-family:'Space Grotesk';font-size:17px;margin:0 0 4px}
+  .proj .by{font-size:13px;color:var(--green-500);margin:0 0 10px}
+
+  /* ---------- Phone mockups ---------- */
+  .phones{display:flex;gap:34px;flex-wrap:wrap;justify-content:center}
+  .phone{width:290px;border-radius:38px;padding:12px;background:var(--walnut);
+    box-shadow:0 30px 60px -30px rgba(28,42,34,.7), inset 0 0 0 2px var(--honey)}
+  .screen{border-radius:28px;overflow:hidden;background:var(--beige-50);height:600px;position:relative;display:flex;flex-direction:column}
+  .screen.dark{background:#161B17}
+  .st-bar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-family:'Space Mono';font-size:11px;color:var(--green-500)}
+  .screen.dark .st-bar{color:#8FA894}
+  .app-top{padding:6px 18px 12px;display:flex;align-items:center;justify-content:space-between}
+  .app-top .brand{display:flex;align-items:center;gap:10px}
+  .mini-mark{width:30px;height:30px;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;box-shadow:0 0 0 2px var(--honey)}
+  .mini-mark span{display:block}
+  .app-top .name{font-family:'Space Grotesk';font-weight:700;font-size:19px}
+  .screen.dark .name{color:var(--beige-100)}
+  .feed{padding:2px 18px;overflow:hidden;flex:1}
+  .fcard{background:var(--beige-100);border:1px solid var(--beige-300);border-radius:16px;overflow:hidden;margin-bottom:14px}
+  .screen.dark .fcard{background:#20271F;border-color:#2C342B}
+  .fthumb{height:120px;background:repeating-linear-gradient(120deg,#c49a6c 0,#c49a6c 22px,#b1854f 22px,#b1854f 44px)}
+  .fcard .fb{padding:11px 13px}
+  .fcard h5{font-family:'Space Grotesk';font-size:15px;margin:0 0 3px}
+  .screen.dark .fcard h5{color:var(--beige-100)}
+  .fcard .fby{font-size:12px;color:var(--green-500);margin:0}
+  .ftag{display:inline-block;margin-top:8px;font-size:11px;padding:4px 10px;border-radius:999px;background:var(--plum-100);color:var(--plum-700)}
+  .screen.dark .ftag{background:#3A2A30;color:var(--plum-300)}
+  .tabbar{height:66px;border-top:1px solid var(--beige-300);display:flex;align-items:center;justify-content:space-around;background:var(--beige-100);position:relative}
+  .screen.dark .tabbar{background:#1B211C;border-color:#2C342B}
+  .tab{width:26px;height:26px;border-radius:7px;background:var(--green-300);opacity:.5}
+  .tab.active{opacity:1;background:var(--green-700)}
+  .screen.dark .tab.active{background:var(--green-300)}
+  .fab{width:52px;height:52px;border-radius:16px;background:var(--plum-600);margin-top:-26px;box-shadow:0 10px 20px -8px var(--plum-700);display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-family:'Space Grotesk'}
+  .caption{text-align:center;font-family:'Space Mono';font-size:11px;color:var(--green-500);margin-top:14px;text-transform:uppercase;letter-spacing:.15em}
+
+  /* misc lists */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:840px){.two{grid-template-columns:1fr}}
+  .card h3{font-family:'Space Grotesk';font-size:17px;margin:0 0 10px}
+  .card ul{margin:0;padding-left:18px}
+  .card li{margin:7px 0;font-size:14.5px}
+  .card li b{color:var(--green-800)}
+  .pill-list{display:flex;flex-wrap:wrap;gap:8px}
+  .token{font-family:'Space Mono';font-size:12px;background:var(--beige-200);color:var(--green-800);padding:5px 10px;border-radius:8px}
+  .divider{height:1px;background:var(--beige-300);margin:0 0 56px}
+  .foot{color:var(--green-500);font-size:13px;text-align:center;font-family:'Space Mono';letter-spacing:.05em}
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="eyebrow">Design Guide · v1 · Woodworking</p>
+    <div class="logo">
+      <div class="markicon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><pattern id="pat0" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#33463C"/><rect width="13" height="26" fill="#D9A441"/></pattern><pattern id="pat1" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#C49A6C"/><circle cx="9" cy="9" r="6" fill="#FAF6EC"/><circle cx="26" cy="26" r="6" fill="#FAF6EC"/></pattern><pattern id="pat2" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#8E566A"/><path d="M0,0 L12,12 M12,12 L24,0 M0,24 L12,12 M12,12 L24,24" fill="none" stroke="#FAF6EC" stroke-width="4"/></pattern><pattern id="pat3" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#8FA894"/><rect width="24" height="5" y="9" fill="#33463C"/><rect width="5" height="24" x="9" fill="#33463C"/></pattern><pattern id="pat4" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#B4472F"/><path d="M0,14 L14,2 L28,14" fill="none" stroke="#D9A441" stroke-width="5"/></pattern><pattern id="pat5" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#8E566A"/><rect width="40" height="12" y="6" fill="#EFE6D4" opacity="0.55"/><rect width="12" height="40" x="6" fill="#EFE6D4" opacity="0.55"/><rect width="40" height="4" y="26" fill="#EFE6D4"/><rect width="4" height="40" x="26" fill="#EFE6D4"/></pattern><pattern id="pat6" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#8FA894"/><rect width="8" height="22" fill="#5E3F28"/></pattern><pattern id="pat7" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#D9A441"/><path d="M0,14 L14,2 L28,14" fill="none" stroke="#B4472F" stroke-width="5"/></pattern><pattern id="pat8" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#C49A6C"/><circle cx="9" cy="9" r="6" fill="#33463C"/><circle cx="26" cy="26" r="6" fill="#33463C"/></pattern><pattern id="pat9" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#33463C"/><rect width="17" height="17" fill="#C49A6C"/><rect width="17" height="17" x="17" y="17" fill="#C49A6C"/></pattern><pattern id="pat10" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#B4472F"/><rect width="13" height="26" fill="#FAF6EC"/></pattern><pattern id="pat11" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#FAF6EC"/><rect width="40" height="12" y="6" fill="#8E566A" opacity="0.55"/><rect width="12" height="40" x="6" fill="#8E566A" opacity="0.55"/><rect width="40" height="4" y="26" fill="#8E566A"/><rect width="4" height="40" x="26" fill="#8E566A"/></pattern><pattern id="pat12" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#5E3F28"/><circle cx="9" cy="9" r="6" fill="#D9A441"/><circle cx="26" cy="26" r="6" fill="#D9A441"/></pattern></defs>
+<rect width="1024" height="1024" rx="220" fill="#33463C"/>
+<rect x="26" y="26" width="972" height="972" rx="188" fill="none" stroke="#D9A441" stroke-width="10" opacity="0.9"/><rect x="40" y="40" width="944" height="944" rx="176" fill="none" stroke="#5E3F28" stroke-width="14" opacity="0.9"/>
+<g><rect x="137" y="137" width="150" height="150" rx="10" fill="url(#pat0)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="287" width="150" height="150" rx="10" fill="url(#pat1)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="437" width="150" height="150" rx="10" fill="url(#pat2)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="587" width="150" height="150" rx="10" fill="url(#pat3)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="737" width="150" height="150" rx="10" fill="url(#pat4)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="137" width="150" height="150" rx="10" fill="url(#pat5)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="287" width="150" height="150" rx="10" fill="url(#pat6)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="437" width="150" height="150" rx="10" fill="url(#pat7)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="587" width="150" height="150" rx="10" fill="url(#pat8)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="737" width="150" height="150" rx="10" fill="url(#pat9)" stroke="#5E3F28" stroke-width="4"/><rect x="287" y="437" width="150" height="150" rx="10" fill="url(#pat10)" stroke="#5E3F28" stroke-width="4"/><rect x="437" y="437" width="150" height="150" rx="10" fill="url(#pat11)" stroke="#5E3F28" stroke-width="4"/><rect x="587" y="437" width="150" height="150" rx="10" fill="url(#pat12)" stroke="#5E3F28" stroke-width="4"/></g>
+<g><rect x="153" y="153" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="153" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="303" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="303" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="603" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="603" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="753" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="753" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="153" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="153" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="303" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="303" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="603" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="603" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="753" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="753" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="303" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="303" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="453" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="453" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="603" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="603" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/></g>
+</svg></div>
+      <h1>Hubby</h1>
+    </div>
+    <p class="lede">A home for makers to track their work, share their craft, meet other builders, find events, and grow a professional portfolio — starting with woodworking. Warm and sawdust-honest, but clean and modern.</p>
+  </div>
+
+  <div class="wrap">
+
+    <!-- BRAND ESSENCE -->
+    <section>
+      <p class="kicker">01 · Brand Essence</p>
+      <h2 class="sec">Sawdust meets clean lines</h2>
+      <p class="sub">The feeling: a well-kept workshop. Natural wood and warm neutrals give it soul and a grounded, unisex, maker's-hands character; generous whitespace and geometric type keep it modern and gallery-ready for portfolios. Framing and panel accents nod to joinery; the patchwork logo adds a spark of craft and color.</p>
+      <div class="grid cards-3">
+        <div class="card"><h3>Grounded</h3><p style="margin:0;font-size:14.5px;color:var(--green-600)">Earthy, tactile, honest. Nothing flashy or corporate — it should feel like real materials.</p></div>
+        <div class="card"><h3>Clear</h3><p style="margin:0;font-size:14.5px;color:var(--green-600)">Clean layouts, strong hierarchy, the work is the hero. Easy to read in a garage or on a job site.</p></div>
+        <div class="card"><h3>Welcoming</h3><p style="margin:0;font-size:14.5px;color:var(--green-600)">Gender neutral and beginner-friendly. Maker-to-maker, never gatekeep-y.</p></div>
+      </div>
+    </section>
+
+    <!-- COLOR: LIGHT -->
+    <section>
+      <p class="kicker">02 · Color — Light (default)</p>
+      <h2 class="sec">The 9 colors</h2>
+      <p class="sub">One beige base, one dark green, one plum highlight, plus 6 accents I chose to round it out — wood tones (walnut, oak), a soft sage, a honey amber, and a terracotta. That's the entire identity. UI states (hover, tags, borders, muted text) are just tints/opacities of these nine — no extra hues.</p>
+      <div class="grid cards-3">
+        <div class="swatch"><div class="chip" style="background:#EFE6D4"></div><div class="meta"><p class="name">1 · Beige</p><p class="hex">#EFE6D4</p><p class="role">Base background</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#33463C"></div><div class="meta"><p class="name">2 · Dark Green ★</p><p class="hex">#33463C</p><p class="role">Brand · primary · text</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#8E566A"></div><div class="meta"><p class="name">3 · Plum ★</p><p class="hex">#8E566A</p><p class="role">Highlight · key action · links</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#FAF6EC"></div><div class="meta"><p class="name">4 · Cream</p><p class="hex">#FAF6EC</p><p class="role">Cards · text on dark</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#5E3F28"></div><div class="meta"><p class="name">5 · Walnut</p><p class="hex">#5E3F28</p><p class="role">Framing · deep accent</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#C49A6C"></div><div class="meta"><p class="name">6 · Oak</p><p class="hex">#C49A6C</p><p class="role">Warm wood accent</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#8FA894"></div><div class="meta"><p class="name">7 · Sage</p><p class="hex">#8FA894</p><p class="role">Soft accent · success</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#D9A441"></div><div class="meta"><p class="name">8 · Honey</p><p class="hex">#D9A441</p><p class="role">Amber highlight · warning</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#B4472F"></div><div class="meta"><p class="name">9 · Terracotta</p><p class="hex">#B4472F</p><p class="role">Warm alert · error</p></div></div>
+      </div>
+    </section>
+
+    <!-- COLOR: DARK -->
+    <section>
+      <p class="kicker">03 · Color — Dark mode</p>
+      <h2 class="sec">The 9 colors — dark</h2>
+      <p class="sub">Same structure, adjusted for dark: one deep near-black base, the dark green kept as a brand/surface tone, beige flips to become the text, and plum + sage lighten so they stay legible. Wood, honey and terracotta carry over as accents.</p>
+      <div class="grid cards-3">
+        <div class="swatch"><div class="chip" style="background:#161B17"></div><div class="meta"><p class="name">1 · Ink</p><p class="hex">#161B17</p><p class="role">Base background</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#20271F"></div><div class="meta"><p class="name">2 · Surface</p><p class="hex">#20271F</p><p class="role">Cards</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#33463C"></div><div class="meta"><p class="name">3 · Dark Green</p><p class="hex">#33463C</p><p class="role">Brand block · tint</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#EFE6D4"></div><div class="meta"><p class="name">4 · Beige</p><p class="hex">#EFE6D4</p><p class="role">Primary text</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#CE9DAC"></div><div class="meta"><p class="name">5 · Plum</p><p class="hex">#CE9DAC</p><p class="role">Highlight · links</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#8FA894"></div><div class="meta"><p class="name">6 · Sage</p><p class="hex">#8FA894</p><p class="role">Accent · active state</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#C49A6C"></div><div class="meta"><p class="name">7 · Oak</p><p class="hex">#C49A6C</p><p class="role">Wood accent</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#D9A441"></div><div class="meta"><p class="name">8 · Honey</p><p class="hex">#D9A441</p><p class="role">Amber highlight</p></div></div>
+        <div class="swatch"><div class="chip" style="background:#C75B41"></div><div class="meta"><p class="name">9 · Terracotta</p><p class="hex">#C75B41</p><p class="role">Warm alert</p></div></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TYPOGRAPHY -->
+    <section>
+      <p class="kicker">04 · Typography</p>
+      <h2 class="sec">Geometric & clean</h2>
+      <p class="sub">One cohesive "Space" superfamily. <b>Space Grotesk</b> carries both headings and body — geometric, a little characterful, and unisex. <b>Space Mono</b> handles overlines, tags, metadata and numbers for a subtle technical, workshop-label feel. Everything feels intentionally related. All free (Google Fonts / OFL).</p>
+      <div class="two">
+        <div class="type-card">
+          <p class="s-over" style="margin:0 0 6px">Display / Space Grotesk 700</p>
+          <p class="display">Build. Share. Belong.</p>
+          <p style="font-family:'Space Grotesk';font-size:15px;color:var(--green-600);margin:14px 0 0">Body copy in Space Grotesk stays calm and readable at text sizes while sharing the exact DNA of the headings, so nothing feels borrowed. <span style="color:var(--plum-600);font-weight:600">Inline links use plum.</span></p>
+          <p style="font-family:'Space Mono';font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--green-500);margin:16px 0 0">SPACE MONO · OVERLINE / TAGS / 12 PIECES</p>
+        </div>
+        <div class="type-card">
+          <div class="spec"><span class="s-display">Display</span><span class="label">Grotesk 700 · 32/38</span></div>
+          <div class="spec"><span class="s-h1">Heading 1</span><span class="label">Grotesk 700 · 26/32</span></div>
+          <div class="spec"><span class="s-h2">Heading 2</span><span class="label">Grotesk 600 · 21/28</span></div>
+          <div class="spec"><span class="s-h3">Heading 3</span><span class="label">Grotesk 600 · 18/24</span></div>
+          <div class="spec"><span class="s-body">Body — the quick brown fox</span><span class="label">Grotesk 400 · 16/24</span></div>
+          <div class="spec"><span class="s-cap">Caption / helper text</span><span class="label">Grotesk 400 · 13/18</span></div>
+          <div class="spec"><span class="s-over">Overline label</span><span class="label">Mono 700 · 12 · .22em</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPACING -->
+    <section>
+      <p class="kicker">05 · Spacing, Radius & Elevation</p>
+      <h2 class="sec">Rhythm</h2>
+      <p class="sub">4px base grid. 20px screen gutters on mobile. Prefer 1px borders and soft, low shadows over heavy drop shadows — it keeps the flat, crafted look.</p>
+      <div class="two">
+        <div class="card">
+          <h3>Spacing scale (px)</h3>
+          <div class="pill-list">
+            <span class="token">4</span><span class="token">8</span><span class="token">12</span><span class="token">16</span><span class="token">20</span><span class="token">24</span><span class="token">32</span><span class="token">40</span><span class="token">48</span><span class="token">64</span>
+          </div>
+          <h3 style="margin-top:18px">Radius</h3>
+          <div class="pill-list">
+            <span class="token">sm 10 · inputs/chips</span><span class="token">md 16 · cards</span><span class="token">lg 22 · sheets</span><span class="token">pill 999 · tags/FAB</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Elevation</h3>
+          <ul>
+            <li><b>0 · flat</b> — most surfaces sit on 1px borders.</li>
+            <li><b>1 · card</b> — y8 blur24 @ 8% green, for pressable cards.</li>
+            <li><b>2 · sheet / FAB</b> — y16 blur40 @ 14%, tinted to the element.</li>
+            <li>Wood-frame accent (inset border in walnut+honey) is the signature "elevation" motif for hero/section blocks.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- COMPONENTS -->
+    <section>
+      <p class="kicker">06 · Core Components</p>
+      <h2 class="sec">Building blocks</h2>
+      <p class="sub">Green anchors structure and primary actions; plum is reserved for the one most important action on a screen (and the create/add FAB), so it stays a highlight rather than noise.</p>
+
+      <div class="two" style="margin-bottom:18px">
+        <div class="card">
+          <h3>Buttons</h3>
+          <div class="row" style="margin-bottom:12px">
+            <button class="btn btn-primary">Primary</button>
+            <button class="btn btn-accent">Key action</button>
+            <button class="btn btn-outline">Outline</button>
+            <button class="btn btn-ghost">Ghost</button>
+          </div>
+          <p style="margin:0;font-size:13.5px;color:var(--green-500)">Primary = green. Accent (plum) = the single hero action. Outline/ghost for secondary.</p>
+        </div>
+        <div class="card">
+          <h3>Tags & chips</h3>
+          <div class="row" style="margin-bottom:12px">
+            <span class="chip-tag">Hand tools</span>
+            <span class="chip-tag green">Beginner</span>
+            <span class="chip-tag">Walnut</span>
+            <span class="chip-tag green">Joinery</span>
+          </div>
+          <p style="margin:0;font-size:13.5px;color:var(--green-500)">Plum tint for topical tags; beige for meta/filters.</p>
+        </div>
+      </div>
+
+      <div class="two" style="margin-bottom:18px">
+        <div class="card">
+          <h3>Inputs</h3>
+          <input class="input" placeholder="Search projects, makers, events…" style="margin-bottom:10px" />
+          <input class="input" placeholder="Project title" />
+        </div>
+        <div class="card">
+          <h3>Identity & avatars</h3>
+          <div class="row">
+            <div class="avatar"></div>
+            <div>
+              <p style="margin:0;font-family:'Space Grotesk';font-weight:600">Sam Whittaker</p>
+              <p style="margin:2px 0 0;font-size:13px;color:var(--green-500)">Bench builder · 34 projects</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="s-over" style="margin:0 0 10px">Project card</p>
+      <div class="grid cards-3">
+        <div class="proj"><div class="thumb"></div><div class="body"><h4>Walnut end table</h4><p class="by">by Sam W. · 2 days ago</p><div class="row"><span class="chip-tag">Furniture</span><span class="chip-tag green">Mortise</span></div></div></div>
+        <div class="proj"><div class="thumb" style="background:repeating-linear-gradient(100deg,#8FA894 0,#8FA894 24px,#7c977f 24px,#7c977f 48px)"></div><div class="body"><h4>Cutting board set</h4><p class="by">by Priya R. · 5 days ago</p><div class="row"><span class="chip-tag">Kitchen</span><span class="chip-tag green">Glue-up</span></div></div></div>
+        <div class="proj"><div class="thumb" style="background:repeating-linear-gradient(100deg,#C49A6C 0,#C49A6C 24px,#a87f52 24px,#a87f52 48px)"></div><div class="body"><h4>Shop stool</h4><p class="by">by Devin M. · 1 wk ago</p><div class="row"><span class="chip-tag">Shop</span><span class="chip-tag green">Turning</span></div></div></div>
+      </div>
+    </section>
+
+    <!-- PHONE MOCKS -->
+    <section>
+      <p class="kicker">07 · In context</p>
+      <h2 class="sec">Sample screen — Feed</h2>
+      <p class="sub">5-tab bottom nav: Feed · Explore · <em>Create (center FAB, plum)</em> · Events · Profile. Wood-framed thumbnails, patchwork mini-mark, work-first layout.</p>
+      <div class="phones">
+        <!-- LIGHT -->
+        <div>
+          <div class="phone"><div class="screen">
+            <div class="st-bar"><span>9:41</span><span>●●● ▢</span></div>
+            <div class="app-top">
+              <div class="brand">
+                <div class="mini-mark"><span style="background:#A76A7C"></span><span style="background:#DBBB8C"></span><span style="background:#8FA894"></span><span style="background:#5E3F28"></span></div>
+                <span class="name">Hubby</span>
+              </div>
+              <div class="avatar" style="width:32px;height:32px"></div>
+            </div>
+            <div class="feed">
+              <div class="fcard"><div class="fthumb"></div><div class="fb"><h5>Walnut end table</h5><p class="fby">Sam W. · Furniture</p><span class="ftag">Mortise & tenon</span></div></div>
+              <div class="fcard"><div class="fthumb" style="background:repeating-linear-gradient(120deg,#8FA894 0,#8FA894 20px,#7c977f 20px,#7c977f 40px)"></div><div class="fb"><h5>Cutting board set</h5><p class="fby">Priya R. · Kitchen</p><span class="ftag">Glue-up</span></div></div>
+            </div>
+            <div class="tabbar"><div class="tab active"></div><div class="tab"></div><div class="fab">+</div><div class="tab"></div><div class="tab"></div></div>
+          </div></div>
+          <p class="caption">Light</p>
+        </div>
+        <!-- DARK -->
+        <div>
+          <div class="phone"><div class="screen dark">
+            <div class="st-bar"><span>9:41</span><span>●●● ▢</span></div>
+            <div class="app-top">
+              <div class="brand">
+                <div class="mini-mark"><span style="background:#CE9DAC"></span><span style="background:#DBBB8C"></span><span style="background:#8FA894"></span><span style="background:#5E3F28"></span></div>
+                <span class="name">Hubby</span>
+              </div>
+              <div class="avatar" style="width:32px;height:32px"></div>
+            </div>
+            <div class="feed">
+              <div class="fcard"><div class="fthumb"></div><div class="fb"><h5>Shop stool</h5><p class="fby">Devin M. · Shop</p><span class="ftag">Turning</span></div></div>
+              <div class="fcard"><div class="fthumb" style="background:repeating-linear-gradient(120deg,#C49A6C 0,#C49A6C 20px,#a87f52 20px,#a87f52 40px)"></div><div class="fb"><h5>Floating shelves</h5><p class="fby">Lee A. · Home</p><span class="ftag">Oak</span></div></div>
+            </div>
+            <div class="tabbar"><div class="tab active"></div><div class="tab"></div><div class="fab">+</div><div class="tab"></div><div class="tab"></div></div>
+          </div></div>
+          <p class="caption">Dark</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- APP ICON -->
+    <section>
+      <p class="kicker">08 · App icon &amp; logo mark</p>
+      <h2 class="sec">The patchwork H</h2>
+      <p class="sub">The mark is a bold <b>H</b> pieced together from fabric patches — each a different pattern and texture (diagonal stripes, polka dots, herringbone, cross-hatch, gingham/plaid, chevron, ticking stripes, checks), all drawn from the 9-color palette. Cream <b>running-stitch</b> seams show between the fabrics, and a walnut + honey wooden panel frames the tile. Built as scalable SVG so it stays crisp from favicon to store listing.</p>
+      <div class="iconrow">
+        <div class="iconbig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><pattern id="pat0" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#33463C"/><rect width="13" height="26" fill="#D9A441"/></pattern><pattern id="pat1" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#C49A6C"/><circle cx="9" cy="9" r="6" fill="#FAF6EC"/><circle cx="26" cy="26" r="6" fill="#FAF6EC"/></pattern><pattern id="pat2" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#8E566A"/><path d="M0,0 L12,12 M12,12 L24,0 M0,24 L12,12 M12,12 L24,24" fill="none" stroke="#FAF6EC" stroke-width="4"/></pattern><pattern id="pat3" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#8FA894"/><rect width="24" height="5" y="9" fill="#33463C"/><rect width="5" height="24" x="9" fill="#33463C"/></pattern><pattern id="pat4" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#B4472F"/><path d="M0,14 L14,2 L28,14" fill="none" stroke="#D9A441" stroke-width="5"/></pattern><pattern id="pat5" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#8E566A"/><rect width="40" height="12" y="6" fill="#EFE6D4" opacity="0.55"/><rect width="12" height="40" x="6" fill="#EFE6D4" opacity="0.55"/><rect width="40" height="4" y="26" fill="#EFE6D4"/><rect width="4" height="40" x="26" fill="#EFE6D4"/></pattern><pattern id="pat6" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#8FA894"/><rect width="8" height="22" fill="#5E3F28"/></pattern><pattern id="pat7" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#D9A441"/><path d="M0,14 L14,2 L28,14" fill="none" stroke="#B4472F" stroke-width="5"/></pattern><pattern id="pat8" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#C49A6C"/><circle cx="9" cy="9" r="6" fill="#33463C"/><circle cx="26" cy="26" r="6" fill="#33463C"/></pattern><pattern id="pat9" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#33463C"/><rect width="17" height="17" fill="#C49A6C"/><rect width="17" height="17" x="17" y="17" fill="#C49A6C"/></pattern><pattern id="pat10" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#B4472F"/><rect width="13" height="26" fill="#FAF6EC"/></pattern><pattern id="pat11" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#FAF6EC"/><rect width="40" height="12" y="6" fill="#8E566A" opacity="0.55"/><rect width="12" height="40" x="6" fill="#8E566A" opacity="0.55"/><rect width="40" height="4" y="26" fill="#8E566A"/><rect width="4" height="40" x="26" fill="#8E566A"/></pattern><pattern id="pat12" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#5E3F28"/><circle cx="9" cy="9" r="6" fill="#D9A441"/><circle cx="26" cy="26" r="6" fill="#D9A441"/></pattern></defs>
+<rect width="1024" height="1024" rx="220" fill="#33463C"/>
+<rect x="26" y="26" width="972" height="972" rx="188" fill="none" stroke="#D9A441" stroke-width="10" opacity="0.9"/><rect x="40" y="40" width="944" height="944" rx="176" fill="none" stroke="#5E3F28" stroke-width="14" opacity="0.9"/>
+<g><rect x="137" y="137" width="150" height="150" rx="10" fill="url(#pat0)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="287" width="150" height="150" rx="10" fill="url(#pat1)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="437" width="150" height="150" rx="10" fill="url(#pat2)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="587" width="150" height="150" rx="10" fill="url(#pat3)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="737" width="150" height="150" rx="10" fill="url(#pat4)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="137" width="150" height="150" rx="10" fill="url(#pat5)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="287" width="150" height="150" rx="10" fill="url(#pat6)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="437" width="150" height="150" rx="10" fill="url(#pat7)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="587" width="150" height="150" rx="10" fill="url(#pat8)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="737" width="150" height="150" rx="10" fill="url(#pat9)" stroke="#5E3F28" stroke-width="4"/><rect x="287" y="437" width="150" height="150" rx="10" fill="url(#pat10)" stroke="#5E3F28" stroke-width="4"/><rect x="437" y="437" width="150" height="150" rx="10" fill="url(#pat11)" stroke="#5E3F28" stroke-width="4"/><rect x="587" y="437" width="150" height="150" rx="10" fill="url(#pat12)" stroke="#5E3F28" stroke-width="4"/></g>
+<g><rect x="153" y="153" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="153" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="303" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="303" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="603" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="603" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="753" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="753" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="153" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="153" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="303" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="303" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="603" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="603" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="753" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="753" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="303" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="303" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="453" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="453" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="603" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="603" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/></g>
+</svg></div>
+        <div class="iconnotes">
+          <div class="sizes">
+            <div class="iconsm" style="width:120px;height:120px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><pattern id="pat0" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#33463C"/><rect width="13" height="26" fill="#D9A441"/></pattern><pattern id="pat1" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#C49A6C"/><circle cx="9" cy="9" r="6" fill="#FAF6EC"/><circle cx="26" cy="26" r="6" fill="#FAF6EC"/></pattern><pattern id="pat2" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#8E566A"/><path d="M0,0 L12,12 M12,12 L24,0 M0,24 L12,12 M12,12 L24,24" fill="none" stroke="#FAF6EC" stroke-width="4"/></pattern><pattern id="pat3" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#8FA894"/><rect width="24" height="5" y="9" fill="#33463C"/><rect width="5" height="24" x="9" fill="#33463C"/></pattern><pattern id="pat4" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#B4472F"/><path d="M0,14 L14,2 L28,14" fill="none" stroke="#D9A441" stroke-width="5"/></pattern><pattern id="pat5" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#8E566A"/><rect width="40" height="12" y="6" fill="#EFE6D4" opacity="0.55"/><rect width="12" height="40" x="6" fill="#EFE6D4" opacity="0.55"/><rect width="40" height="4" y="26" fill="#EFE6D4"/><rect width="4" height="40" x="26" fill="#EFE6D4"/></pattern><pattern id="pat6" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#8FA894"/><rect width="8" height="22" fill="#5E3F28"/></pattern><pattern id="pat7" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#D9A441"/><path d="M0,14 L14,2 L28,14" fill="none" stroke="#B4472F" stroke-width="5"/></pattern><pattern id="pat8" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#C49A6C"/><circle cx="9" cy="9" r="6" fill="#33463C"/><circle cx="26" cy="26" r="6" fill="#33463C"/></pattern><pattern id="pat9" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#33463C"/><rect width="17" height="17" fill="#C49A6C"/><rect width="17" height="17" x="17" y="17" fill="#C49A6C"/></pattern><pattern id="pat10" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#B4472F"/><rect width="13" height="26" fill="#FAF6EC"/></pattern><pattern id="pat11" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#FAF6EC"/><rect width="40" height="12" y="6" fill="#8E566A" opacity="0.55"/><rect width="12" height="40" x="6" fill="#8E566A" opacity="0.55"/><rect width="40" height="4" y="26" fill="#8E566A"/><rect width="4" height="40" x="26" fill="#8E566A"/></pattern><pattern id="pat12" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#5E3F28"/><circle cx="9" cy="9" r="6" fill="#D9A441"/><circle cx="26" cy="26" r="6" fill="#D9A441"/></pattern></defs>
+<rect width="1024" height="1024" rx="220" fill="#33463C"/>
+<rect x="26" y="26" width="972" height="972" rx="188" fill="none" stroke="#D9A441" stroke-width="10" opacity="0.9"/><rect x="40" y="40" width="944" height="944" rx="176" fill="none" stroke="#5E3F28" stroke-width="14" opacity="0.9"/>
+<g><rect x="137" y="137" width="150" height="150" rx="10" fill="url(#pat0)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="287" width="150" height="150" rx="10" fill="url(#pat1)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="437" width="150" height="150" rx="10" fill="url(#pat2)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="587" width="150" height="150" rx="10" fill="url(#pat3)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="737" width="150" height="150" rx="10" fill="url(#pat4)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="137" width="150" height="150" rx="10" fill="url(#pat5)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="287" width="150" height="150" rx="10" fill="url(#pat6)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="437" width="150" height="150" rx="10" fill="url(#pat7)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="587" width="150" height="150" rx="10" fill="url(#pat8)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="737" width="150" height="150" rx="10" fill="url(#pat9)" stroke="#5E3F28" stroke-width="4"/><rect x="287" y="437" width="150" height="150" rx="10" fill="url(#pat10)" stroke="#5E3F28" stroke-width="4"/><rect x="437" y="437" width="150" height="150" rx="10" fill="url(#pat11)" stroke="#5E3F28" stroke-width="4"/><rect x="587" y="437" width="150" height="150" rx="10" fill="url(#pat12)" stroke="#5E3F28" stroke-width="4"/></g>
+<g><rect x="153" y="153" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="153" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="303" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="303" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="603" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="603" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="753" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="753" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="153" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="153" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="303" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="303" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="603" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="603" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="753" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="753" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="303" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="303" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="453" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="453" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="603" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="603" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/></g>
+</svg></div>
+            <div class="iconsm" style="width:76px;height:76px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><pattern id="pat0" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#33463C"/><rect width="13" height="26" fill="#D9A441"/></pattern><pattern id="pat1" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#C49A6C"/><circle cx="9" cy="9" r="6" fill="#FAF6EC"/><circle cx="26" cy="26" r="6" fill="#FAF6EC"/></pattern><pattern id="pat2" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#8E566A"/><path d="M0,0 L12,12 M12,12 L24,0 M0,24 L12,12 M12,12 L24,24" fill="none" stroke="#FAF6EC" stroke-width="4"/></pattern><pattern id="pat3" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#8FA894"/><rect width="24" height="5" y="9" fill="#33463C"/><rect width="5" height="24" x="9" fill="#33463C"/></pattern><pattern id="pat4" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#B4472F"/><path d="M0,14 L14,2 L28,14" fill="none" stroke="#D9A441" stroke-width="5"/></pattern><pattern id="pat5" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#8E566A"/><rect width="40" height="12" y="6" fill="#EFE6D4" opacity="0.55"/><rect width="12" height="40" x="6" fill="#EFE6D4" opacity="0.55"/><rect width="40" height="4" y="26" fill="#EFE6D4"/><rect width="4" height="40" x="26" fill="#EFE6D4"/></pattern><pattern id="pat6" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#8FA894"/><rect width="8" height="22" fill="#5E3F28"/></pattern><pattern id="pat7" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#D9A441"/><path d="M0,14 L14,2 L28,14" fill="none" stroke="#B4472F" stroke-width="5"/></pattern><pattern id="pat8" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#C49A6C"/><circle cx="9" cy="9" r="6" fill="#33463C"/><circle cx="26" cy="26" r="6" fill="#33463C"/></pattern><pattern id="pat9" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#33463C"/><rect width="17" height="17" fill="#C49A6C"/><rect width="17" height="17" x="17" y="17" fill="#C49A6C"/></pattern><pattern id="pat10" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#B4472F"/><rect width="13" height="26" fill="#FAF6EC"/></pattern><pattern id="pat11" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#FAF6EC"/><rect width="40" height="12" y="6" fill="#8E566A" opacity="0.55"/><rect width="12" height="40" x="6" fill="#8E566A" opacity="0.55"/><rect width="40" height="4" y="26" fill="#8E566A"/><rect width="4" height="40" x="26" fill="#8E566A"/></pattern><pattern id="pat12" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#5E3F28"/><circle cx="9" cy="9" r="6" fill="#D9A441"/><circle cx="26" cy="26" r="6" fill="#D9A441"/></pattern></defs>
+<rect width="1024" height="1024" rx="220" fill="#33463C"/>
+<rect x="26" y="26" width="972" height="972" rx="188" fill="none" stroke="#D9A441" stroke-width="10" opacity="0.9"/><rect x="40" y="40" width="944" height="944" rx="176" fill="none" stroke="#5E3F28" stroke-width="14" opacity="0.9"/>
+<g><rect x="137" y="137" width="150" height="150" rx="10" fill="url(#pat0)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="287" width="150" height="150" rx="10" fill="url(#pat1)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="437" width="150" height="150" rx="10" fill="url(#pat2)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="587" width="150" height="150" rx="10" fill="url(#pat3)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="737" width="150" height="150" rx="10" fill="url(#pat4)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="137" width="150" height="150" rx="10" fill="url(#pat5)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="287" width="150" height="150" rx="10" fill="url(#pat6)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="437" width="150" height="150" rx="10" fill="url(#pat7)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="587" width="150" height="150" rx="10" fill="url(#pat8)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="737" width="150" height="150" rx="10" fill="url(#pat9)" stroke="#5E3F28" stroke-width="4"/><rect x="287" y="437" width="150" height="150" rx="10" fill="url(#pat10)" stroke="#5E3F28" stroke-width="4"/><rect x="437" y="437" width="150" height="150" rx="10" fill="url(#pat11)" stroke="#5E3F28" stroke-width="4"/><rect x="587" y="437" width="150" height="150" rx="10" fill="url(#pat12)" stroke="#5E3F28" stroke-width="4"/></g>
+<g><rect x="153" y="153" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="153" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="303" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="303" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="603" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="603" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="753" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="753" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="153" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="153" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="303" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="303" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="603" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="603" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="753" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="753" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="303" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="303" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="453" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="453" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="603" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="603" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/></g>
+</svg></div>
+            <div class="iconsm" style="width:48px;height:48px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><pattern id="pat0" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#33463C"/><rect width="13" height="26" fill="#D9A441"/></pattern><pattern id="pat1" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#C49A6C"/><circle cx="9" cy="9" r="6" fill="#FAF6EC"/><circle cx="26" cy="26" r="6" fill="#FAF6EC"/></pattern><pattern id="pat2" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#8E566A"/><path d="M0,0 L12,12 M12,12 L24,0 M0,24 L12,12 M12,12 L24,24" fill="none" stroke="#FAF6EC" stroke-width="4"/></pattern><pattern id="pat3" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#8FA894"/><rect width="24" height="5" y="9" fill="#33463C"/><rect width="5" height="24" x="9" fill="#33463C"/></pattern><pattern id="pat4" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#B4472F"/><path d="M0,14 L14,2 L28,14" fill="none" stroke="#D9A441" stroke-width="5"/></pattern><pattern id="pat5" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#8E566A"/><rect width="40" height="12" y="6" fill="#EFE6D4" opacity="0.55"/><rect width="12" height="40" x="6" fill="#EFE6D4" opacity="0.55"/><rect width="40" height="4" y="26" fill="#EFE6D4"/><rect width="4" height="40" x="26" fill="#EFE6D4"/></pattern><pattern id="pat6" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#8FA894"/><rect width="8" height="22" fill="#5E3F28"/></pattern><pattern id="pat7" width="28" height="16" patternUnits="userSpaceOnUse"><rect width="28" height="16" fill="#D9A441"/><path d="M0,14 L14,2 L28,14" fill="none" stroke="#B4472F" stroke-width="5"/></pattern><pattern id="pat8" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#C49A6C"/><circle cx="9" cy="9" r="6" fill="#33463C"/><circle cx="26" cy="26" r="6" fill="#33463C"/></pattern><pattern id="pat9" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#33463C"/><rect width="17" height="17" fill="#C49A6C"/><rect width="17" height="17" x="17" y="17" fill="#C49A6C"/></pattern><pattern id="pat10" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#B4472F"/><rect width="13" height="26" fill="#FAF6EC"/></pattern><pattern id="pat11" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#FAF6EC"/><rect width="40" height="12" y="6" fill="#8E566A" opacity="0.55"/><rect width="12" height="40" x="6" fill="#8E566A" opacity="0.55"/><rect width="40" height="4" y="26" fill="#8E566A"/><rect width="4" height="40" x="26" fill="#8E566A"/></pattern><pattern id="pat12" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#5E3F28"/><circle cx="9" cy="9" r="6" fill="#D9A441"/><circle cx="26" cy="26" r="6" fill="#D9A441"/></pattern></defs>
+<rect width="1024" height="1024" rx="220" fill="#33463C"/>
+<rect x="26" y="26" width="972" height="972" rx="188" fill="none" stroke="#D9A441" stroke-width="10" opacity="0.9"/><rect x="40" y="40" width="944" height="944" rx="176" fill="none" stroke="#5E3F28" stroke-width="14" opacity="0.9"/>
+<g><rect x="137" y="137" width="150" height="150" rx="10" fill="url(#pat0)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="287" width="150" height="150" rx="10" fill="url(#pat1)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="437" width="150" height="150" rx="10" fill="url(#pat2)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="587" width="150" height="150" rx="10" fill="url(#pat3)" stroke="#5E3F28" stroke-width="4"/><rect x="137" y="737" width="150" height="150" rx="10" fill="url(#pat4)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="137" width="150" height="150" rx="10" fill="url(#pat5)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="287" width="150" height="150" rx="10" fill="url(#pat6)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="437" width="150" height="150" rx="10" fill="url(#pat7)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="587" width="150" height="150" rx="10" fill="url(#pat8)" stroke="#5E3F28" stroke-width="4"/><rect x="737" y="737" width="150" height="150" rx="10" fill="url(#pat9)" stroke="#5E3F28" stroke-width="4"/><rect x="287" y="437" width="150" height="150" rx="10" fill="url(#pat10)" stroke="#5E3F28" stroke-width="4"/><rect x="437" y="437" width="150" height="150" rx="10" fill="url(#pat11)" stroke="#5E3F28" stroke-width="4"/><rect x="587" y="437" width="150" height="150" rx="10" fill="url(#pat12)" stroke="#5E3F28" stroke-width="4"/></g>
+<g><rect x="153" y="153" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="153" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="303" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="303" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="603" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="603" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="153" y="753" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="153" y="753" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="153" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="153" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="303" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="303" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="603" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="603" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="753" y="753" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="753" y="753" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="303" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="303" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="453" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="453" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/><rect x="603" y="453" width="118" height="118" rx="8" fill="none" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/><rect x="603" y="453" width="118" height="118" rx="8" fill="none" stroke="#5E3F28" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15" stroke-dashoffset="1" opacity="0.35" transform="translate(1.5,1.5)"/></g>
+</svg></div>
+          </div>
+          <ul style="margin:18px 0 0;padding-left:18px">
+            <li style="margin:7px 0;font-size:14.5px">Reads clearly down to small sizes — the H silhouette holds even when the patterns simplify.</li>
+            <li style="margin:7px 0;font-size:14.5px">Default background is dark green; cream and ink variants exist for light/dark contexts.</li>
+            <li style="margin:7px 0;font-size:14.5px">Min clear space = 1× the frame width. Don't recolor individual patches ad-hoc — swap from the 9 only.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SYSTEM DETAILS -->
+    <section>
+      <p class="kicker">09 · The rest of the system</p>
+      <h2 class="sec">Logo, imagery, icons, motion & voice</h2>
+      <div class="two">
+        <div class="card">
+          <h3>Logo</h3>
+          <ul>
+            <li><b>Primary:</b> "Hubby" wordmark in Space Grotesk paired with the patchwork <b>H</b> mark (see section 08).</li>
+            <li><b>App icon:</b> the framed patchwork H, mark only.</li>
+            <li>Patches use only the 9 palette colors with cream stitching — varied but cohesive.</li>
+            <li>Wordmark can sit lockup-left of the mark, or the mark stands alone.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Iconography</h3>
+          <ul>
+            <li>Line icons, <b>1.75px</b> stroke, rounded joints (Lucide or Phosphor as a base).</li>
+            <li>Green for default, plum for the active/selected state.</li>
+            <li>Keep them simple — no filled/duotone in the tab bar.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Imagery</h3>
+          <ul>
+            <li>Photography-first — the user's work is the star. Warm, natural light.</li>
+            <li>Thumbnails get a subtle wood-panel inset frame to tie the grid together.</li>
+            <li>Real, slightly imperfect workshop shots over stocky studio gloss.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Motion & Voice</h3>
+          <ul>
+            <li><b>Motion:</b> 200–250ms ease-out, small and purposeful. Slide + soft fade for sheets.</li>
+            <li><b>Voice:</b> warm, plain-spoken, maker-to-maker. Encouraging, never jargon-gatekeeping.</li>
+            <li>Sample: "Post your first build" · "Add a project" · "Find makers near you".</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot">Hubby · Design Guide v1 · Woodworking — beige · dark green · muted plum</p>
+
+  </div>
+</body>
+</html>
